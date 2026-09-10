@@ -48,15 +48,29 @@ ARQUIVOS_DIR = "arquivos_servidor"
 LOGS_DIR = "logs"
 CHUNK = proto.MAX_PAYLOAD
 
+# ---------------------------------------------------------------
+# CONFIGURAÇÃO RÁPIDA - edite aqui se você roda o servidor pelo botão
+# "Run"/"Debug" da IDE (sem passar nada por linha de comando). São
+# usadas só quando NADA é passado na linha de comando - se você rodar
+# pelo terminal com argumentos (ex: "python servidor.py COM3 --falha
+# crc"), o que vier no terminal tem prioridade sobre estas variáveis.
+#
+#   FALHA_PADRAO: troque para "ordem", "crc" ou "fisica" para forçar
+#                 aquele cenário de erro sempre que rodar sem argumento.
+# ---------------------------------------------------------------
+PORTA_PADRAO = "COM4"      # porta serial do Arduino do servidor
+FALHA_PADRAO = "nenhuma"   # "nenhuma" | "ordem" | "crc" | "fisica"
+CENARIO_PADRAO = None      # nome do log; None = usa o mesmo nome de FALHA_PADRAO
+
 
 def parseArgs():
     p = argparse.ArgumentParser(description="Servidor - Projeto 4 (Checksum)")
-    p.add_argument("porta", nargs="?", default="COM4",
+    p.add_argument("porta", nargs="?", default=PORTA_PADRAO,
                     help="porta serial do Arduino do servidor (ex: COM4, /dev/ttyACM0). "
                          "No modo de teste sem hardware, use o nome da porta mock (ex: MOCKSERVER).")
-    p.add_argument("--falha", choices=["nenhuma", "ordem", "crc", "fisica"], default="nenhuma",
+    p.add_argument("--falha", choices=["nenhuma", "ordem", "crc", "fisica"], default=FALHA_PADRAO,
                     help="injeta um erro proposital (item 4 do enunciado) para gerar o log do cenário")
-    p.add_argument("--cenario", default=None,
+    p.add_argument("--cenario", default=CENARIO_PADRAO,
                     help="nome livre para identificar este log (default: igual a --falha)")
     return p.parse_args()
 

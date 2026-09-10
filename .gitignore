@@ -1,0 +1,8 @@
+# Cache/artefatos do Python
+__pycache__/
+*.pyc
+
+# Logs de execução (gerados a cada teste, em cada máquina - não fazem
+# parte do código, e assim não ficam entrando em conflito entre a dupla
+# toda vez que alguém roda um teste)
+logs/*.txt
